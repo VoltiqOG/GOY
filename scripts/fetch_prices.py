@@ -129,7 +129,7 @@ def main():
             continue
         if alt != preis:
             print(f"{name}: {alt} -> {preis} €")
-        eintraege[name] = {"price": preis, "kg": kg}
+        eintraege[name] = {"price": preis, "kg": kg, "stand": datetime.date.today().isoformat()}
         time.sleep(0.5)
 
     for zeile in fehler:

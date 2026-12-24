@@ -1,15 +1,21 @@
 {
-  "updated": "2026-10-31",
-  "source": "Bambu Lab EU Store (eu.store.bambulab.com/de) – Preise inkl. 19 % MwSt., Refill wo vorhanden",
-  "note": "Wird täglich von der GitHub Action 'Bambu-Preise aktualisieren' geprüft (scripts/fetch_prices.py).",
+  "updated": "2026-12-24",
+  "source": "Bambu Lab EU Store (eu.store.bambulab.com) – Listenpreise inkl. 19 % MwSt., Refill wo vorhanden",
+  "note": "Je Filament steht unter 'stand', wann der Preis zuletzt im Shop geprüft wurde. Neu holen: python3 scripts/fetch_prices.py",
   "items": {
-    "PLA Basic": { "price": 22.99, "kg": 1 },
-    "PLA Matt": { "price": 22.99, "kg": 1 },
-    "PLA Silk+": { "price": 25.99, "kg": 1 },
-    "PETG HF": { "price": 22.99, "kg": 1 },
-    "PETG Translucent": { "price": 22.99, "kg": 1 },
-    "ABS": { "price": 22.99, "kg": 1 },
-    "TPU 85A/90A": { "price": 43.99, "kg": 1 },
-    "Support for PLA": { "price": 25.99, "kg": 0.5 }
+    "PLA Basic": { "price": 16.99, "kg": 1, "stand": "2026-12-24" },
+    "PLA Matt": { "price": 16.99, "kg": 1, "stand": "2026-12-24" },
+    "PLA Silk+": { "price": 25.99, "kg": 1, "stand": "2026-10-31" },
+    "PLA-CF": { "price": 26.99, "kg": 1, "stand": "2026-12-24" },
+    "PETG Basic": { "price": 15.99, "kg": 1, "stand": "2026-12-24" },
+    "PETG HF": { "price": 22.99, "kg": 1, "stand": "2026-10-31" },
+    "PETG Translucent": { "price": 16.99, "kg": 1, "stand": "2026-12-24" },
+    "PETG-CF": { "price": 32.99, "kg": 1, "stand": "2026-12-24" },
+    "ABS": { "price": 22.99, "kg": 1, "stand": "2026-10-31" },
+    "PA6-GF": { "price": 62.99, "kg": 1, "stand": "2026-12-24" },
+    "PA6-CF": { "price": 82.99, "kg": 1, "stand": "2026-12-24" },
+    "TPU 95A HF": { "price": 34.99, "kg": 1, "stand": "2026-12-24" },
+    "TPU 85A/90A": { "price": 43.99, "kg": 1, "stand": "2026-10-31" },
+    "Support for PLA": { "price": 25.99, "kg": 0.5, "stand": "2026-10-31" }
   }
 }
