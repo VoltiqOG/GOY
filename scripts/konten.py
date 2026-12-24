@@ -257,6 +257,12 @@ def lese_code(code):
     return benutzer, name, salt, privat, pub
 
 
+def letzter_verwalter(seite, i):
+    """Ist i das einzige Konto mit Verwalter-Rechten? Dann könnte danach niemand mehr freigeben."""
+    verwalter = [x for x, k in seite.konten.items() if "admin" in seite.angaben(k)[2]]
+    return verwalter == [i]
+
+
 def pruefe_rechte(text):
     rechte = [r for r in text.split(",") if r]
     unbekannt = [r for r in rechte if r not in RECHTE + ["*", "admin"]]
@@ -308,7 +314,10 @@ def rechte(seite, args):
     if not konto:
         sys.exit("Dieses Konto gibt es nicht.")
     name, benutzer, _ = seite.angaben(konto)
-    seite.setze_angaben(konto, name, benutzer, pruefe_rechte(args.rechte))
+    neu = pruefe_rechte(args.rechte)
+    if "admin" not in neu and letzter_verwalter(seite, konto_id(args.benutzer)):
+        sys.exit("Das ist der letzte Verwalter – erst einem anderen Konto „admin“ geben.")
+    seite.setze_angaben(konto, name, benutzer, neu)
     seite.speichern()
     print(f"Rechte von {name}: {','.join(seite.angaben(konto)[2])}")
 
@@ -319,6 +328,8 @@ def entfernen(seite, args):
         sys.exit("Dieses Konto gibt es nicht.")
     if len(seite.konten) == 1:
         sys.exit("Das letzte Konto kann nicht entfernt werden.")
+    if letzter_verwalter(seite, i):
+        sys.exit("Das ist der letzte Verwalter – erst einem anderen Konto „admin“ geben.")
     name = seite.angaben(seite.konten.pop(i))[0]
     seite.schluessel_wechseln()
     seite.speichern()

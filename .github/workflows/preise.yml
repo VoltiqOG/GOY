@@ -1,7 +1,7 @@
+# Von Hand starten (Actions → „Bambu-Preise aktualisieren“ → Run workflow).
+# Bricht mit einer Meldung ab, wenn der Shop den Server in eine andere Region umleitet.
 name: Bambu-Preise aktualisieren
 on:
-  schedule:
-    - cron: "17 5 * * *"
   workflow_dispatch:
 permissions:
   contents: write

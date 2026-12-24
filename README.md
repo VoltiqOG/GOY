@@ -2,7 +2,7 @@
 
 Schulungsunterlage für Bambu Lab X1E, Bambu Lab H2C und xTool F1 Ultra: Bedienung, Slicer, Konstruktion, dazu Kostenrechner und Werkzeuge (QR-Platte, Typenschild, Bild → SVG, Visitenkarte, Präger).
 
-Statische Seite auf GitHub Pages, ohne Server. Der Inhalt liegt verschlüsselt in der `index.html`; geöffnet wird er mit einem Benutzerkonto.
+Adresse: <https://voltiqog.github.io/GOY/> (Großschreibung gehört dazu). Statische Seite auf GitHub Pages, ohne Server. Der Inhalt liegt verschlüsselt in der `index.html`; geöffnet wird er mit einem Benutzerkonto.
 
 ## Aufbau
 
@@ -13,7 +13,7 @@ Statische Seite auf GitHub Pages, ohne Server. Der Inhalt liegt verschlüsselt i
 | `scripts/seite.py` | Inhalt auspacken, bearbeiten, wieder einpacken |
 | `scripts/konten.py` | Konten verwalten |
 | `scripts/google-anmeldung.gs` | Apps Script für „Mit Google anmelden“ (optional) |
-| `scripts/fetch_prices.py`, `prices.json` | Filamentpreise, täglich über `.github/workflows/preise.yml` |
+| `scripts/fetch_prices.py`, `prices.json` | Filamentpreise aus dem Bambu Lab EU Store, siehe „Filamentpreise“ |
 | `img/`, `dateien/`, `occt/` | Bilder, Vorlagen, STEP-Import ([occt-import-js](https://github.com/kovacsv/occt-import-js), LGPL-2.1) |
 
 Einmalig: `pip install cryptography`. Die Skripte fragen nach dem eigenen Benutzernamen und Passwort (oder lesen `SEITEN_BENUTZER` / `SEITEN_PASSWORT`).
@@ -29,6 +29,17 @@ git commit -am "…" && git push
 
 `quelle.html` ist der unverschlüsselte Inhalt und steht in `.gitignore` – nicht committen.
 Die Anmeldeseite selbst ändert man in `scripts/anmeldeseite.html`, danach `python scripts/seite.py anmeldeseite`.
+
+## Filamentpreise
+
+`prices.json` enthält die regulären Einzelpreise (inkl. MwSt., Refill wo vorhanden). Abrufen:
+
+```
+python scripts/fetch_prices.py --zeigen   # nur anzeigen
+python scripts/fetch_prices.py            # prices.json fortschreiben, dann committen
+```
+
+Der Shop leitet nach Standort um: Der Abruf muss aus Deutschland/der EU kommen. Von Servern in den USA kommen Dollarpreise, die das Skript verwirft; es bricht dann mit einer Meldung ab.
 
 ## Konten
 
@@ -48,7 +59,11 @@ Jede Person hat ein eigenes Konto. Passwörter stehen nirgends, auch nicht als H
 | `… rechte m.mustermann doku,qr` | Rechte setzen: `*` oder `doku rechner material pruefen qr sch vec vk pr`, dazu `admin` |
 | `… entfernen m.mustermann` | Konto löschen und Seitenschlüssel wechseln |
 
-**Passwort ändern oder vergessen:** neuen Konto-Code für denselben Benutzernamen erzeugen („Passwort vergessen?“ bzw. Konto-Menü → „Passwort ändern“) und freigeben lassen.
+**Passwort ändern:** Konto-Menü → „Passwort ändern“ (bisheriges und neues Passwort). Verwalter mit Token speichern sofort. Bei allen anderen gilt das neue Passwort auf dem eigenen Gerät gleich, auf anderen Geräten, sobald ein Verwalter die Änderung gespeichert hat.
+
+**Passwort vergessen:** auf der Anmeldeseite „Passwort vergessen?“ – das erzeugt einen neuen Konto-Code für denselben Benutzernamen, den ein Verwalter freigibt. Per Skript: `… freigeben CODE --ersetzen`.
+
+Der letzte Verwalter lässt sich weder entfernen noch herabstufen.
 
 ### So ist es geschützt
 

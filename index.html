@@ -5,29 +5,57 @@
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <meta name="robots" content="noindex,nofollow" />
     <title>3D-Druck &amp; Laser – Anmeldung</title>
+    <meta name="color-scheme" content="light dark" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230e518d'/%3E%3Cpath d='M7 23h18M9 18.5h14M11 14h10M16 5v5' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
     <style>
+      /* Schriften liegen im Ordner fonts/ */
+      @font-face {
+        font-family: "Barlow Semi Condensed";
+        font-weight: 600;
+        font-display: swap;
+        src: url(fonts/barlow-semicondensed-600.woff) format("woff");
+      }
+      @font-face {
+        font-family: "IBM Plex Sans";
+        font-weight: 400;
+        font-display: swap;
+        src: url(fonts/plex-sans-400.woff) format("woff");
+      }
+      @font-face {
+        font-family: "IBM Plex Sans";
+        font-weight: 500 600;
+        font-display: swap;
+        src: url(fonts/plex-sans-500.woff) format("woff");
+      }
       :root {
-        --bg: #f5f5f7;
+        --bg: #f2f4f6;
         --card: #fff;
-        --ink: #1d1d1f;
-        --muted: #6e6e73;
-        --line: #e2e2e7;
-        --acc: #0071e3;
-        --err: #d70015;
-        --ok: #1d7f37;
-        --fill: rgba(118, 118, 128, 0.12);
+        --ink: #17212b;
+        --muted: #5b6875;
+        --line: #d3d9df;
+        --line2: #8593a1;
+        --acc: #0e518d;
+        --onacc: #fff;
+        --err: #bf2a1e;
+        --ok: #1f7a3d;
+        --warn: #a35c00;
       }
       @media (prefers-color-scheme: dark) {
         :root {
-          --bg: #000;
-          --card: #1c1c1e;
-          --ink: #f5f5f7;
-          --muted: #a1a1a6;
-          --line: #2f2f32;
-          --acc: #0a84ff;
-          --err: #ff453a;
-          --ok: #30d158;
-          --fill: rgba(118, 118, 128, 0.24);
+          --bg: #11171d;
+          --card: #19212a;
+          --ink: #e9eef3;
+          --muted: #a3afbb;
+          --line: #2a3541;
+          --line2: #667686;
+          --acc: #63a8e8;
+          --onacc: #0b1622;
+          --err: #f0736a;
+          --ok: #5cc47c;
+          --warn: #e3a54a;
         }
       }
       * {
@@ -36,51 +64,40 @@
       [hidden] {
         display: none !important;
       }
-      html,
       body {
-        height: 100%;
-      }
-      body {
+        min-height: 100vh;
+        min-height: 100dvh;
         margin: 0;
-        padding: 20px;
+        padding: 20px 16px;
         display: grid;
         place-items: center;
         background: var(--bg);
         color: var(--ink);
         font:
-          17px/1.47 -apple-system,
-          BlinkMacSystemFont,
-          "SF Pro Text",
-          Inter,
+          16px/1.5 "IBM Plex Sans",
           "Segoe UI",
-          Roboto,
-          "Helvetica Neue",
           Arial,
           sans-serif;
-        letter-spacing: -0.011em;
-        -webkit-font-smoothing: antialiased;
       }
       main {
         width: 100%;
         max-width: 400px;
-        padding: 36px 32px 28px;
-        border-radius: 28px;
+        padding: 32px 32px 26px;
+        border: 1px solid var(--line2);
+        border-radius: 6px;
         background: var(--card);
-        box-shadow:
-          0 1px 2px rgba(0, 0, 0, 0.04),
-          0 30px 60px -24px rgba(0, 0, 0, 0.22);
       }
       .k {
         font-size: 13px;
-        font-weight: 600;
-        color: var(--acc);
+        font-weight: 500;
+        color: var(--muted);
       }
       h1 {
         margin: 6px 0 8px;
-        font-size: 32px;
-        font-weight: 700;
-        line-height: 1.08;
-        letter-spacing: -0.035em;
+        font:
+          600 36px/1.05 "Barlow Semi Condensed",
+          "Arial Narrow",
+          sans-serif;
       }
       p {
         margin: 0 0 18px;
@@ -90,14 +107,14 @@
       small {
         display: block;
         margin-top: 14px;
-        font-size: 12px;
+        font-size: 13px;
         color: var(--muted);
       }
 
       label {
         display: block;
-        margin: 12px 0 6px;
-        font-size: 13px;
+        margin: 14px 0 6px;
+        font-size: 14px;
         font-weight: 500;
       }
       form > label:first-child {
@@ -111,80 +128,100 @@
       input[type="password"],
       textarea {
         width: 100%;
-        padding: 12px 14px;
-        border: 1.5px solid transparent;
-        border-radius: 12px;
-        background: var(--fill);
+        padding: 11px 12px;
+        border: 1px solid var(--line2);
+        border-radius: 4px;
+        background: var(--card);
         color: var(--ink);
         font: inherit;
-        transition:
-          border-color 0.2s,
-          box-shadow 0.2s,
-          background-color 0.2s;
-      }
-      input[type="text"]:focus,
-      input[type="password"]:focus,
-      textarea:focus {
-        outline: none;
-        border-color: var(--acc);
-        background: var(--card);
-        box-shadow: 0 0 0 4px color-mix(in srgb, var(--acc) 22%, transparent);
       }
       textarea {
         margin-bottom: 12px;
         resize: none;
         word-break: break-all;
         font:
-          12.5px/1.45 ui-monospace,
-          "SF Mono",
+          13px/1.45 ui-monospace,
           Menlo,
           Consolas,
           monospace;
+      }
+      input:focus-visible,
+      textarea:focus-visible,
+      button:focus-visible {
+        outline: 3px solid color-mix(in srgb, var(--acc) 45%, transparent);
+        outline-offset: 1px;
+        border-color: var(--acc);
       }
       .r {
         display: flex;
         align-items: center;
         gap: 8px;
+        min-height: 24px;
         margin: 14px 0 0;
         font-size: 14px;
         font-weight: 400;
-        color: var(--muted);
+      }
+      .r input {
+        width: 18px;
+        height: 18px;
+        margin: 0;
+        accent-color: var(--acc);
+      }
+      /* Passwortfeld mit „Anzeigen“ */
+      .pwf {
+        position: relative;
+      }
+      .pwf input {
+        padding-right: 98px;
+      }
+      .pwf button {
+        position: absolute;
+        top: 1px;
+        right: 1px;
+        bottom: 1px;
+        width: auto;
+        margin: 0;
+        padding: 0 12px;
+        border-radius: 3px;
+        background: none;
+        color: var(--acc);
+        font-size: 14px;
+      }
+      .hint {
+        margin: 8px 0 0;
+        font-size: 14px;
+        color: var(--warn);
       }
 
       button {
         width: 100%;
-        padding: 13px;
+        padding: 12px;
         border: 0;
-        border-radius: 980px;
+        border-radius: 4px;
         background: var(--acc);
-        color: #fff;
+        color: var(--onacc);
         font: inherit;
         font-weight: 500;
         cursor: pointer;
-        transition:
-          transform 0.2s cubic-bezier(0.28, 0.11, 0.32, 1),
-          filter 0.2s;
+        transition: filter 0.15s;
       }
       button:hover {
-        filter: brightness(1.06);
-      }
-      button:active {
-        transform: scale(0.98);
+        filter: brightness(1.12);
       }
       button:disabled {
         opacity: 0.6;
         cursor: wait;
       }
-      form button {
+      form > button {
         margin-top: 18px;
       }
       .link {
         width: auto;
+        min-height: 32px;
         margin: 0;
-        padding: 0;
+        padding: 4px 2px;
         background: none;
         color: var(--acc);
-        filter: none;
       }
       .link:hover {
         text-decoration: underline;
@@ -192,49 +229,54 @@
       }
       .alt {
         display: flex;
-        justify-content: center;
-        align-items: center;
-        gap: 10px;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 4px 20px;
         margin-top: 20px;
-        font-size: 14.5px;
-        color: var(--muted);
+        padding-top: 14px;
+        border-top: 1px solid var(--line);
+        font-size: 15px;
       }
 
-      #msg,
-      #rmsg {
-        min-height: 22px;
-        margin: 12px 0 0;
+      #msg:not(:empty),
+      #rmsg:not(:empty) {
+        margin: 14px 0 0;
+        padding: 10px 12px;
+        border: 1px solid currentColor;
+        border-radius: 4px;
         font-size: 14px;
         color: var(--err);
       }
+      #msg.info:not(:empty) {
+        color: var(--ink);
+        border-color: var(--line2);
+      }
       .okp {
-        font-size: 15px;
         color: var(--ink);
       }
       .meter {
         height: 4px;
         margin-top: 8px;
-        border-radius: 4px;
-        background: var(--fill);
+        border-radius: 2px;
+        background: var(--line);
         overflow: hidden;
       }
       .meter i {
         display: block;
         width: 0;
         height: 100%;
-        border-radius: 4px;
         transition:
           width 0.3s,
           background-color 0.3s;
       }
       .meter .lo {
-        background: #ff3b30;
+        background: var(--err);
       }
       .meter .mid {
-        background: #ff9f0a;
+        background: var(--warn);
       }
       .meter .hi {
-        background: #34c759;
+        background: var(--ok);
       }
 
       #gbox {
@@ -246,7 +288,6 @@
         min-height: 44px;
       }
       #gmsg {
-        min-height: 20px;
         margin-top: 10px;
         font-size: 14px;
         text-align: center;
@@ -273,110 +314,15 @@
         height: 1px;
         background: var(--line);
       }
-
-      @media (prefers-reduced-motion: no-preference) {
+      @media (max-width: 420px) {
         main {
-          animation: rein 0.7s cubic-bezier(0.28, 0.11, 0.32, 1) both;
-        }
-        @keyframes rein {
-          from {
-            opacity: 0;
-            transform: translateY(18px) scale(0.98);
-          }
+          padding: 24px 20px 20px;
         }
       }
-      /* Gestaltung 5: wie die Seite – Stahlblau, klare Kanten, eigene Schriften (Ordner fonts/) */
-      @font-face {
-        font-family: "Barlow Semi Condensed";
-        font-weight: 600;
-        font-display: swap;
-        src: url(fonts/barlow-semicondensed-600.woff) format("woff");
-      }
-      @font-face {
-        font-family: "IBM Plex Sans";
-        font-weight: 400;
-        font-display: swap;
-        src: url(fonts/plex-sans-400.woff) format("woff");
-      }
-      @font-face {
-        font-family: "IBM Plex Sans";
-        font-weight: 500 600;
-        font-display: swap;
-        src: url(fonts/plex-sans-500.woff) format("woff");
-      }
-      :root {
-        --bg: #f2f4f6;
-        --card: #fff;
-        --ink: #17212b;
-        --muted: #5b6875;
-        --line: #d3d9df;
-        --line2: #aeb8c2;
-        --acc: #0e518d;
-        --onacc: #fff;
-        --err: #bf2a1e;
-        --ok: #1f7a3d;
-        --fill: #fff;
-      }
-      @media (prefers-color-scheme: dark) {
-        :root {
-          --bg: #11171d;
-          --card: #19212a;
-          --ink: #e9eef3;
-          --muted: #96a3b0;
-          --line: #2a3541;
-          --line2: #3f4d5b;
-          --acc: #63a8e8;
-          --onacc: #0b1622;
-          --err: #f0736a;
-          --ok: #5cc47c;
-          --fill: #11171d;
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
         }
-      }
-      body {
-        font:
-          16px/1.5 "IBM Plex Sans",
-          "Segoe UI",
-          Arial,
-          sans-serif;
-        letter-spacing: 0;
-      }
-      main {
-        border: 1px solid var(--line2);
-        border-radius: 6px;
-        box-shadow: none;
-        animation: none;
-      }
-      h1 {
-        font:
-          600 36px/1.05 "Barlow Semi Condensed",
-          "Arial Narrow",
-          sans-serif;
-        letter-spacing: 0;
-      }
-      .k {
-        color: var(--muted);
-        font-weight: 500;
-      }
-      input[type="text"],
-      input[type="password"],
-      textarea {
-        border: 1px solid var(--line2);
-        border-radius: 4px;
-      }
-      input[type="text"]:focus,
-      input[type="password"]:focus,
-      textarea:focus {
-        box-shadow: 0 0 0 3px color-mix(in srgb, var(--acc) 22%, transparent);
-      }
-      button {
-        border-radius: 4px;
-        color: var(--onacc);
-      }
-      button:active {
-        transform: none;
-      }
-      .link {
-        color: var(--acc);
       }
     </style>
   </head>
@@ -384,6 +330,12 @@
     <main>
       <div class="k">Schulungsunterlage SU-3DL-001</div>
       <h1>3D-Druck &amp; Laser</h1>
+
+      <noscript
+        ><p class="okp">
+          Diese Seite braucht JavaScript. Bitte im Browser einschalten und neu laden.
+        </p></noscript
+      >
 
       <!-- Anmelden -->
       <section id="v_login">
@@ -406,13 +358,19 @@
             autofocus
           />
           <label for="pw">Passwort</label>
-          <input type="password" id="pw" name="password" autocomplete="current-password" required />
+          <div class="pwf">
+            <input type="password" id="pw" name="password" autocomplete="current-password" required />
+            <button type="button" data-show="pw" aria-label="Passwort anzeigen" aria-pressed="false">
+              Anzeigen
+            </button>
+          </div>
+          <div class="hint" id="caps" role="status" hidden>Die Feststelltaste ist an.</div>
           <label class="r"><input type="checkbox" id="keep" /> Auf diesem Gerät angemeldet bleiben</label>
           <button id="go">Anmelden</button>
           <div id="msg" role="alert" aria-live="assertive"></div>
         </form>
         <div class="alt">
-          <button type="button" class="link" data-go="reg">Konto anlegen</button><span>·</span
+          <button type="button" class="link" data-go="reg">Konto anlegen</button
           ><button type="button" class="link" data-go="pw">Passwort vergessen?</button>
         </div>
       </section>
@@ -441,14 +399,19 @@
             placeholder="z. B. m.mustermann"
           />
           <label for="rp">Passwort <span class="opt">(mindestens 10 Zeichen)</span></label>
-          <input
-            type="password"
-            id="rp"
-            name="new-password"
-            autocomplete="new-password"
-            required
-            minlength="10"
-          />
+          <div class="pwf">
+            <input
+              type="password"
+              id="rp"
+              name="new-password"
+              autocomplete="new-password"
+              required
+              minlength="10"
+            />
+            <button type="button" data-show="rp" aria-label="Passwort anzeigen" aria-pressed="false">
+              Anzeigen
+            </button>
+          </div>
           <div class="meter" aria-hidden="true"><i id="rmeter"></i></div>
           <label for="rp2">Passwort wiederholen</label>
           <input
@@ -809,7 +772,13 @@ const GCID = "", GAUTH = "";
         }
 
         // Ansichten
+        let modus = "login";
         const show = (v) => {
+          modus = v;
+          $("rf").hidden = false;
+          $("code_box").hidden = true;
+          $("reg_intro").hidden = false;
+          $("rmsg").textContent = "";
           $("v_login").hidden = v !== "login";
           $("v_reg").hidden = v === "login";
           const pwm = v === "pw";
@@ -840,21 +809,56 @@ const GCID = "", GAUTH = "";
               once: true,
             });
           }
-        } else if (saved && sid) enter(b64(saved).buffer, sid).catch(drop);
+        } else if (saved && sid)
+          enter(b64(saved).buffer, sid).catch(() => {
+            // Seitenschlüssel gewechselt oder Konto entfernt
+            drop();
+            msg.className = "info";
+            msg.textContent = "Bitte melde dich einmal neu an – der Zugang zur Seite wurde erneuert.";
+          });
         else if (saved) drop();
+
+        // Passwort anzeigen, Hinweis auf die Feststelltaste
+        document.querySelectorAll("[data-show]").forEach((b) =>
+          b.addEventListener("click", () => {
+            const on = b.getAttribute("aria-pressed") !== "true";
+            (b.dataset.show === "rp" ? ["rp", "rp2"] : ["pw"]).forEach(
+              (i) => ($(i).type = on ? "text" : "password"),
+            );
+            b.setAttribute("aria-pressed", on);
+            b.setAttribute("aria-label", on ? "Passwort verbergen" : "Passwort anzeigen");
+            b.textContent = on ? "Verbergen" : "Anzeigen";
+          }),
+        );
+        ["keydown", "keyup"].forEach((t) =>
+          $("pw").addEventListener(t, (e) => {
+            if (e.getModifierState) $("caps").hidden = !e.getModifierState("CapsLock");
+          }),
+        );
+        $("pw").addEventListener("blur", () => ($("caps").hidden = true));
 
         // Anmelden (mit wachsender Wartezeit nach Fehlversuchen)
         let fails = 0;
         $("f").addEventListener("submit", async (e) => {
           e.preventDefault();
           msg.textContent = "";
+          msg.className = "";
           btn.disabled = true;
           btn.textContent = "Wird geprüft …";
+          let auf = null;
           try {
-            const { K, id } = await unlock($("un").value, $("pw").value);
-            store(K, id, $("keep").checked);
-            await enter(K, id);
+            auf = await unlock($("un").value, $("pw").value);
+            store(auf.K, auf.id, $("keep").checked);
+            await enter(auf.K, auf.id);
           } catch (err) {
+            if (auf) {
+              // Passwort stimmt, aber der Inhalt ließ sich nicht öffnen (z. B. unvollständig geladen)
+              msg.textContent =
+                "Dein Passwort stimmt, aber die Seite ist unvollständig geladen. Bitte neu laden.";
+              btn.textContent = "Anmelden";
+              btn.disabled = false;
+              return;
+            }
             drop();
             fails++;
             const wait = Math.min(30, 2 ** Math.max(0, fails - 2)) * (fails > 2 ? 1000 : 0);
@@ -907,6 +911,17 @@ const GCID = "", GAUTH = "";
           if (norm(p1).includes(user) || strength(p1) < 45) {
             rm.textContent =
               "Das Passwort ist zu einfach – länger machen oder Ziffern und Sonderzeichen ergänzen.";
+            return;
+          }
+          const gibts = !!USERS[await uid(user)];
+          if (modus === "reg" && gibts) {
+            rm.textContent =
+              "Diesen Benutzernamen gibt es schon. Nimm einen anderen, oder nutze „Passwort vergessen?“, wenn es dein Konto ist.";
+            return;
+          }
+          if (modus === "pw" && !gibts) {
+            rm.textContent =
+              "Diesen Benutzernamen gibt es nicht. Prüfe die Schreibweise oder lege ein Konto an.";
             return;
           }
           rs.disabled = true;
