@@ -314,6 +314,25 @@
         height: 1px;
         background: var(--line);
       }
+      /* Breite Bildschirme: links anmelden, rechts das Druckbett */
+      @media (min-width: 900px) {
+        body {
+          padding: 0;
+          grid-template-columns: minmax(440px, 5fr) 8fr;
+          background: var(--card);
+        }
+        main {
+          border: 0;
+        }
+        h1 {
+          font-size: 52px;
+          line-height: 0.96;
+        }
+        .bett {
+          place-self: stretch;
+          background: #1b2229 url(img/bett.webp) 82% 100% / cover no-repeat;
+        }
+      }
       @media (max-width: 420px) {
         main {
           padding: 24px 20px 20px;
@@ -329,7 +348,7 @@
   <body>
     <main>
       <div class="k">Schulungsunterlage SU-3DL-001</div>
-      <h1>3D-Druck &amp; Laser</h1>
+      <h1>3D-Druck &amp;&nbsp;Laser</h1>
 
       <noscript
         ><p class="okp">
@@ -442,6 +461,7 @@
         </div>
       </section>
     </main>
+    <div class="bett" aria-hidden="true"></div>
     <!-- Daten: Diese Zeilen schreiben scripts/seite.py, scripts/konten.py und die Verwaltung in der Seite. Format nicht ändern. -->
     <!-- prettier-ignore -->
     <script>
