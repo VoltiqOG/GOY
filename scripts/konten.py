@@ -34,7 +34,7 @@ from cryptography.hazmat.primitives.kdf.hkdf import HKDF
 
 PBKDF2_RUNDEN = 600_000
 KURVE = ec.SECP256R1()
-RECHTE = ["doku", "rechner", "material", "pruefen", "qr", "sch", "vec", "vk", "pr"]
+RECHTE = ["doku", "rechner", "material", "pruefen", "auslegen", "planung", "qr", "sch", "vec", "vk", "pr"]
 BENUTZERNAME = re.compile(r"[a-z0-9._-]{3,30}")
 
 # Die Daten stehen als einzelne Zeilen in der index.html (siehe scripts/anmeldeseite.html).

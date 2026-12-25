@@ -1,6 +1,6 @@
 # 3D-Druck & Laser – Handbuch mit Rechner und Werkzeugen
 
-Schulungsunterlage für Bambu Lab X1E, Bambu Lab H2C und xTool F1 Ultra: Bedienung, Slicer, Konstruktion, dazu Kostenrechner und Werkzeuge (QR-Platte, Typenschild, Bild → SVG, Visitenkarte, Präger).
+Schulungsunterlage für Bambu Lab X1E, Bambu Lab H2C und xTool F1 Ultra: Bedienung, Slicer, Konstruktion, dazu Kostenrechner und Werkzeuge (Passung, Schnapphaken, Schrauben, Verfahrensvergleich, Auftragsliste, Filamentlager, Wissenstest, QR-Platte, Typenschild, Bild → SVG, Visitenkarte, Präger).
 
 Adresse: <https://voltiqog.github.io/GOY/> (Großschreibung gehört dazu). Statische Seite auf GitHub Pages, ohne Server. Der Inhalt liegt verschlüsselt in der `index.html`; geöffnet wird er mit einem Benutzerkonto.
 
@@ -56,7 +56,7 @@ Jede Person hat ein eigenes Konto. Passwörter stehen nirgends, auch nicht als H
 | `python scripts/konten.py liste` | alle Konten mit Rechten |
 | `… freigeben CODE` | Konto-Code freischalten (`--ersetzen`: neues Passwort für ein vorhandenes Konto) |
 | `… anlegen m.mustermann "Max Mustermann"` | Konto mit Startpasswort |
-| `… rechte m.mustermann doku,qr` | Rechte setzen: `*` oder `doku rechner material pruefen qr sch vec vk pr`, dazu `admin` |
+| `… rechte m.mustermann doku,qr` | Rechte setzen: `*` oder `doku rechner material pruefen auslegen planung qr sch vec vk pr`, dazu `admin` |
 | `… entfernen m.mustermann` | Konto löschen und Seitenschlüssel wechseln |
 
 **Passwort ändern:** Konto-Menü → „Passwort ändern“ (bisheriges und neues Passwort). Verwalter mit Token speichern sofort. Bei allen anderen gilt das neue Passwort auf dem eigenen Gerät gleich, auf anderen Geräten, sobald ein Verwalter die Änderung gespeichert hat.
